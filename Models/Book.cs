@@ -1,0 +1,14 @@
+namespace Kutuphanem.Models;
+
+public class Book
+{
+    public int Id { get; set; }
+    public string Title { get; set; } = "";
+    public string Author { get; set; } = "";
+    public int PageCount { get; set; }
+    public string Summary { get; set; } = "";
+    public string Shelf { get; set; } = "";
+    public ReadingStatus Status { get; set; }
+
+    public string InfoLine => $"{Author} · {Status}";
+}
