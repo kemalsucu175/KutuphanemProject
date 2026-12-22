@@ -6,7 +6,7 @@
              x:DataType="vm:BooksViewModel"
              Title="Kitaplığım">
 
-    <Grid RowDefinitions="Auto, Auto, *" RowSpacing="10" Padding="16">
+    <Grid RowDefinitions="Auto, Auto, Auto, *" RowSpacing="10" Padding="16">
 
         <SearchBar Placeholder="Kitap veya yazar ara"
                    Text="{Binding SearchText}" />
@@ -16,7 +16,12 @@
                                IsVisible="{Binding IsBusy}" />
             <Label Grid.Column="1" Text="{Binding StatusMessage}" />
         </Grid>
-        <CollectionView Grid.Row="2"
+
+        <Label Grid.Row="2"
+               Text="{Binding ErrorMessage}"
+               TextColor="{StaticResource Danger}" />
+
+        <CollectionView Grid.Row="3"
                         ItemsSource="{Binding Books}"
                         EmptyView="{Binding EmptyMessage}">
             <CollectionView.ItemTemplate>

@@ -1,0 +1,38 @@
+# Kutuphanem
+
+![build](https://github.com/kemalsucu175/KutuphanemProject/actions/workflows/build.yml/badge.svg)
+
+A personal library tracker for Android, built with .NET MAUI for CET 301 (Boğaziçi University, Fall 2026). You use it to record the books you own: title, author, page count, reading status, and which shelf at home it sits on.
+
+## What it does
+
+| Screen | What you can do |
+|---|---|
+| **Ekle / Düzenle** (Add / Edit) | Add a new book or edit an existing one. The Save button stays disabled until title, author and a valid page count are filled in. |
+| **Kitaplığım** (My Library) | See all books, search by title or author, edit or delete a book. |
+| **Raflar** (Shelves) | See how many books are on each shelf and tap a shelf to list its books. |
+
+Books are stored in a local SQLite database, so they are still there after the app is closed.
+
+## How it is built
+
+The app follows MVVM with CommunityToolkit.Mvvm.
+
+| Folder | Role |
+|---|---|
+| `Models` | `Book`, `ReadingStatus`, `ShelfSummary` and the fixed list of shelves |
+| `Services` | `IBookRepository` and `SqliteBookRepository`. `InMemoryBookRepository` was the first version and is kept for reference. |
+| `ViewModels` | `BooksViewModel` (add, edit, delete, search) and `ShelvesViewModel` (books grouped by shelf) |
+| `Views` | `EditPage`, `LibraryPage`, `ShelvesPage` |
+
+Pages talk only to a ViewModel, and a ViewModel talks only to `IBookRepository`. Which repository is used is decided in one place, `MauiProgram.cs`.
+
+## Running it
+
+You need the .NET 10 SDK, the MAUI Android workload (`dotnet workload install maui-android`), JDK 21 and an Android emulator or phone. Open `Kutuphanem.sln` in Rider, pick a device and press Run. To only build: `dotnet build Kutuphanem.csproj`.
+
+## Known issues
+
+- The three shelf names are fixed in the code. Adding and deleting shelves inside the app is not implemented yet.
+- Only the Android target is built.
+- If the database tables change during development, uninstall the app from the device first so it starts with a clean database. Test data is lost on purpose.

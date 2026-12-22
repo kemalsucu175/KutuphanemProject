@@ -21,10 +21,15 @@ public static class MauiProgram
 #if DEBUG
         builder.Logging.AddDebug();
 #endif
-        builder.Services.AddSingleton<IBookRepository, InMemoryBookRepository>();
+        string databasePath = Path.Combine(FileSystem.AppDataDirectory, "books.db3");
+
+        builder.Services.AddSingleton<IBookRepository>(
+            _ => new SqliteBookRepository(databasePath));
         builder.Services.AddSingleton<BooksViewModel>();
         builder.Services.AddSingleton<EditPage>();
         builder.Services.AddSingleton<LibraryPage>();
+        builder.Services.AddSingleton<ShelvesViewModel>();
+        builder.Services.AddSingleton<ShelvesPage>();
 
         return builder.Build();
     }
