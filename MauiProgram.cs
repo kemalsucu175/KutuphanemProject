@@ -1,4 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
+using Kutuphanem.Services;
+using Kutuphanem.ViewModels;
+using Kutuphanem.Views;
 
 namespace Kutuphanem;
 
@@ -18,6 +21,9 @@ public static class MauiProgram
 #if DEBUG
         builder.Logging.AddDebug();
 #endif
+        builder.Services.AddSingleton<IBookRepository, InMemoryBookRepository>();
+        builder.Services.AddSingleton<BooksViewModel>();
+        builder.Services.AddSingleton<EditPage>();
 
         return builder.Build();
     }

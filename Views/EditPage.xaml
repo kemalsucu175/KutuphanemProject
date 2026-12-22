@@ -1,0 +1,39 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Kutuphanem.ViewModels"
+             x:Class="Kutuphanem.Views.EditPage"
+             x:DataType="vm:BooksViewModel"
+             Title="Ekle / Düzenle">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Label Text="Kitabın adı" />
+            <Entry Text="{Binding Title}" MaxLength="120" />
+
+            <Label Text="Yazar" />
+            <Entry Text="{Binding Author}" MaxLength="80" />
+            <Label Text="Sayfa sayısı" />
+            <Entry Text="{Binding PageCountText}" Keyboard="Numeric" MaxLength="5" />
+
+            <Label Text="Raf" />
+            <Picker ItemsSource="{Binding ShelfOptions}"
+                    SelectedItem="{Binding Shelf}" />
+
+            <Label Text="Okuma durumu" />
+            <Picker ItemsSource="{Binding StatusOptions}"
+                    SelectedItem="{Binding Status}" />
+
+            <Label Text="Özetim" />
+            <Editor Text="{Binding Summary}" HeightRequest="120" />
+
+            <Grid ColumnDefinitions="*, 2*" ColumnSpacing="10">
+                <Button Text="Yeni" Command="{Binding NewCommand}" />
+                <Button Grid.Column="1" Text="Kaydet" Command="{Binding SaveCommand}" />
+            </Grid>
+
+            <Label Text="{Binding SaveMessage}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
