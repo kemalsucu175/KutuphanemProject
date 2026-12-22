@@ -10,6 +10,9 @@
         <ShellContent Title="Ekle / Düzenle"
                       Route="edit"
                       ContentTemplate="{DataTemplate views:EditPage}" />
+        <ShellContent Title="Kitaplığım"
+                      Route="library"
+                      ContentTemplate="{DataTemplate views:LibraryPage}" />
     </TabBar>
 
 </Shell>

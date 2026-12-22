@@ -24,6 +24,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IBookRepository, InMemoryBookRepository>();
         builder.Services.AddSingleton<BooksViewModel>();
         builder.Services.AddSingleton<EditPage>();
+        builder.Services.AddSingleton<LibraryPage>();
 
         return builder.Build();
     }

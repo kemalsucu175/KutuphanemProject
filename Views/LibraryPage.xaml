@@ -1,0 +1,49 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Kutuphanem.ViewModels"
+             xmlns:models="clr-namespace:Kutuphanem.Models"
+             x:Class="Kutuphanem.Views.LibraryPage"
+             x:DataType="vm:BooksViewModel"
+             Title="Kitaplığım">
+
+    <Grid RowDefinitions="Auto, Auto, *" RowSpacing="10" Padding="16">
+
+        <SearchBar Placeholder="Kitap veya yazar ara"
+                   Text="{Binding SearchText}" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="Auto, *" ColumnSpacing="10">
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}" />
+            <Label Grid.Column="1" Text="{Binding StatusMessage}" />
+        </Grid>
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Books}"
+                        EmptyView="{Binding EmptyMessage}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Book">
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Title}" FontAttributes="Bold" />
+                            <Label Text="{Binding InfoLine}" />
+                            <Label Text="{Binding Shelf}" />
+                            <HorizontalStackLayout Spacing="10">
+                                <Button Text="Düzenle"
+                                        Clicked="OnEditClicked"
+                                        CommandParameter="{Binding .}" />
+                                <Button Text="Sil"
+                                        Style="{StaticResource DangerButton}"
+                                        Command="{Binding
+                                            Source={RelativeSource
+                                                AncestorType={x:Type vm:BooksViewModel}},
+                                            Path=DeleteCommand,
+                                            x:DataType=vm:BooksViewModel}"
+                                        CommandParameter="{Binding .}" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
