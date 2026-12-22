@@ -6,28 +6,49 @@
              x:DataType="vm:ShelvesViewModel"
              Title="Raflar">
 
-    <Grid RowDefinitions="Auto, *, Auto, 2*" RowSpacing="10" Padding="16">
+    <Grid RowDefinitions="Auto, Auto, *, Auto, 2*" RowSpacing="10" Padding="16">
 
         <Label Text="{Binding ErrorMessage}"
                TextColor="{StaticResource Danger}" />
 
-        <CollectionView Grid.Row="1"
+        <Grid Grid.Row="1" ColumnDefinitions="*, Auto" ColumnSpacing="10">
+            <Entry Text="{Binding NewShelfName}"
+                   Placeholder="Yeni raf adı"
+                   MaxLength="40" />
+            <Button Grid.Column="1"
+                    Text="Ekle"
+                    Command="{Binding AddShelfCommand}" />
+        </Grid>
+
+        <CollectionView Grid.Row="2"
                         ItemsSource="{Binding ShelfList}"
                         SelectedItem="{Binding SelectedShelf}"
                         SelectionMode="Single"
-                        EmptyView="Kitap ekleyince raflar burada görünecek.">
+                        EmptyView="Henüz raf yok. Yukarıdan bir raf ekle.">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:ShelfSummary">
-                    <Grid ColumnDefinitions="*, Auto" Padding="12,14">
-                        <Label Text="{Binding Name}" />
-                        <Label Grid.Column="1" Text="{Binding CountText}" />
+                    <Grid ColumnDefinitions="*, Auto, Auto" ColumnSpacing="10" Padding="12,8">
+                        <Label Text="{Binding Name}" VerticalOptions="Center" />
+                        <Label Grid.Column="1"
+                               Text="{Binding CountText}"
+                               VerticalOptions="Center" />
+                        <Button Grid.Column="2"
+                                Text="Sil"
+                                Style="{StaticResource DangerButton}"
+                                Command="{Binding
+                                    Source={RelativeSource
+                                        AncestorType={x:Type vm:ShelvesViewModel}},
+                                    Path=DeleteShelfCommand,
+                                    x:DataType=vm:ShelvesViewModel}"
+                                CommandParameter="{Binding .}" />
                     </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
-        <Label Grid.Row="2" FontAttributes="Bold" Text="{Binding ShelfTitle}" />
 
-        <CollectionView Grid.Row="3" ItemsSource="{Binding BooksOnShelf}">
+        <Label Grid.Row="3" FontAttributes="Bold" Text="{Binding ShelfTitle}" />
+
+        <CollectionView Grid.Row="4" ItemsSource="{Binding BooksOnShelf}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Book">
                     <VerticalStackLayout Padding="12,8">
