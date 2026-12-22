@@ -3,6 +3,8 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Kutuphanem.Models;
 using Kutuphanem.Services;
+using System.Diagnostics;
+using SQLite;
 
 namespace Kutuphanem.ViewModels;
 
@@ -37,6 +39,7 @@ public partial class BooksViewModel : ObservableObject
     [ObservableProperty] private string _statusMessage = "";
     [ObservableProperty] private string _emptyMessage = "";
     [ObservableProperty] private string _saveMessage = "";
+    [ObservableProperty] private string _errorMessage = "";
 
     [RelayCommand]
     private async Task LoadAsync()
@@ -45,14 +48,19 @@ public partial class BooksViewModel : ObservableObject
         IsBusy = true;
         try
         {
+            ErrorMessage = "";
             var all = await _repository.GetAllAsync();
             _allBooks.Clear();
             _allBooks.AddRange(all);
             ApplyFilter();
         }
+        catch (SQLiteException ex)
+        {
+            ErrorMessage = "Kitaplar açılamadı. Tekrar dene.";
+            Debug.WriteLine(ex);
+        }
         finally { IsBusy = false; }
     }
-    partial void OnSearchTextChanged(string value) => ApplyFilter();
 
     private void ApplyFilter()
     {
@@ -91,9 +99,19 @@ public partial class BooksViewModel : ObservableObject
             Status = Status
         };
 
-        await _repository.SaveAsync(book);
+        try
+        {
+            await _repository.SaveAsync(book);
+        }
+        catch (SQLiteException ex)
+        {
+            ErrorMessage = "Kitap kaydedilemedi. Tekrar dene.";
+            Debug.WriteLine(ex);
+            return;
+        }
+        ErrorMessage = "";
         New();
-        SaveMessage = $"\"{book.Title}\" kaydedildi.";
+        SaveMessage = $"{book.Title} kaydedildi.";
         await LoadAsync();
     }
     [RelayCommand]
@@ -126,7 +144,16 @@ public partial class BooksViewModel : ObservableObject
     {
         if (book is null) return;
 
-        await _repository.DeleteAsync(book.Id);
+        try
+        {
+            await _repository.DeleteAsync(book.Id);
+        }
+        catch (SQLiteException ex)
+        {
+            ErrorMessage = "Kitap silinemedi. Tekrar dene.";
+            Debug.WriteLine(ex);
+            return;
+        }
         if (_editingId == book.Id) New();
         await LoadAsync();
     }

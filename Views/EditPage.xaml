@@ -33,6 +33,7 @@
             </Grid>
 
             <Label Text="{Binding SaveMessage}" />
+            <Label Text="{Binding ErrorMessage}" TextColor="{StaticResource Danger}" />
 
         </VerticalStackLayout>
     </ScrollView>
