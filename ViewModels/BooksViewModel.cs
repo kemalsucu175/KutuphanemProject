@@ -17,7 +17,7 @@ public partial class BooksViewModel : ObservableObject
     public BooksViewModel(IBookRepository repository) => _repository = repository;
 
     public ObservableCollection<Book> Books { get; } = [];
-    public List<string> ShelfOptions => Shelves.All;
+    public ObservableCollection<string> ShelfOptions { get; } = [];
     public ReadingStatus[] StatusOptions { get; } = Enum.GetValues<ReadingStatus>();
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
@@ -32,7 +32,9 @@ public partial class BooksViewModel : ObservableObject
     private string _pageCountText = "";
 
     [ObservableProperty] private string _summary = "";
-    [ObservableProperty] private string _shelf = Shelves.All[0];
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+    private string _shelf = "";
     [ObservableProperty] private ReadingStatus _status;
     [ObservableProperty] private string _searchText = "";
     [ObservableProperty] private bool _isBusy;
@@ -40,6 +42,29 @@ public partial class BooksViewModel : ObservableObject
     [ObservableProperty] private string _emptyMessage = "";
     [ObservableProperty] private string _saveMessage = "";
     [ObservableProperty] private string _errorMessage = "";
+
+    [RelayCommand]
+    private async Task LoadShelvesAsync()
+    {
+        string current = Shelf;
+        try
+        {
+            var shelves = await _repository.GetShelvesAsync();
+            ShelfOptions.Clear();
+            foreach (var shelf in shelves)
+                ShelfOptions.Add(shelf.Name);
+        }
+        catch (SQLiteException ex)
+        {
+            ErrorMessage = "Raflar açılamadı. Tekrar dene.";
+            Debug.WriteLine(ex);
+            return;
+        }
+
+        Shelf = ShelfOptions.Contains(current)
+            ? current
+            : ShelfOptions.FirstOrDefault() ?? "";
+    }
 
     [RelayCommand]
     private async Task LoadAsync()
@@ -83,7 +108,8 @@ public partial class BooksViewModel : ObservableObject
         !string.IsNullOrWhiteSpace(Title)
         && !string.IsNullOrWhiteSpace(Author)
         && int.TryParse(PageCountText, out int pages)
-        && pages > 0;
+        && pages > 0
+        && !string.IsNullOrWhiteSpace(Shelf);
 
     [RelayCommand(CanExecute = nameof(CanSave))]
     private async Task SaveAsync()
@@ -122,7 +148,7 @@ public partial class BooksViewModel : ObservableObject
         Author = "";
         PageCountText = "";
         Summary = "";
-        Shelf = Shelves.All[0];
+        Shelf = ShelfOptions.FirstOrDefault() ?? "";
         Status = ReadingStatus.Okunacak;
         SaveMessage = "";
     }

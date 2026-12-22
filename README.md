@@ -10,9 +10,9 @@ A personal library tracker for Android, built with .NET MAUI for CET 301 (Boğaz
 |---|---|
 | **Ekle / Düzenle** (Add / Edit) | Add a new book or edit an existing one. The Save button stays disabled until title, author and a valid page count are filled in. |
 | **Kitaplığım** (My Library) | See all books, search by title or author, edit or delete a book. |
-| **Raflar** (Shelves) | See how many books are on each shelf and tap a shelf to list its books. |
+| **Raflar** (Shelves) | Add your own shelves and delete empty ones. A shelf that still holds books cannot be deleted. See how many books are on each shelf and tap a shelf to list its books. |
 
-Books are stored in a local SQLite database, so they are still there after the app is closed.
+Books and shelves are stored in a local SQLite database, so they are still there after the app is closed. The first time the app runs it creates three default shelves, which you can delete like any other.
 
 ## How it is built
 
@@ -20,9 +20,9 @@ The app follows MVVM with CommunityToolkit.Mvvm.
 
 | Folder | Role |
 |---|---|
-| `Models` | `Book`, `ReadingStatus`, `ShelfSummary` and the fixed list of shelves |
-| `Services` | `IBookRepository` and `SqliteBookRepository`. `InMemoryBookRepository` was the first version and is kept for reference. |
-| `ViewModels` | `BooksViewModel` (add, edit, delete, search) and `ShelvesViewModel` (books grouped by shelf) |
+| `Models` | `Book`, `Shelf`, `ReadingStatus`, `ShelfSummary` and the default shelf names |
+| `Services` | `IBookRepository` and `SqliteBookRepository` (books and shelves) |
+| `ViewModels` | `BooksViewModel` (add, edit, delete, search) and `ShelvesViewModel` (add and delete shelves, books grouped by shelf) |
 | `Views` | `EditPage`, `LibraryPage`, `ShelvesPage` |
 
 Pages talk only to a ViewModel, and a ViewModel talks only to `IBookRepository`. Which repository is used is decided in one place, `MauiProgram.cs`.
@@ -33,6 +33,6 @@ You need the .NET 10 SDK, the MAUI Android workload (`dotnet workload install ma
 
 ## Known issues
 
-- The three shelf names are fixed in the code. Adding and deleting shelves inside the app is not implemented yet.
+- A shelf can be added or deleted, but not renamed.
 - Only the Android target is built.
 - If the database tables change during development, uninstall the app from the device first so it starts with a clean database. Test data is lost on purpose.
