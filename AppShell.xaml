@@ -13,6 +13,9 @@
         <ShellContent Title="Kitaplığım"
                       Route="library"
                       ContentTemplate="{DataTemplate views:LibraryPage}" />
+        <ShellContent Title="Raflar"
+                      Route="shelves"
+                      ContentTemplate="{DataTemplate views:ShelvesPage}" />
     </TabBar>
 
 </Shell>

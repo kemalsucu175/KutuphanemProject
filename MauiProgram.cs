@@ -28,6 +28,8 @@ public static class MauiProgram
         builder.Services.AddSingleton<BooksViewModel>();
         builder.Services.AddSingleton<EditPage>();
         builder.Services.AddSingleton<LibraryPage>();
+        builder.Services.AddSingleton<ShelvesViewModel>();
+        builder.Services.AddSingleton<ShelvesPage>();
 
         return builder.Build();
     }

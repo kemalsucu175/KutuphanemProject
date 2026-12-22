@@ -1,0 +1,42 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Kutuphanem.ViewModels"
+             xmlns:models="clr-namespace:Kutuphanem.Models"
+             x:Class="Kutuphanem.Views.ShelvesPage"
+             x:DataType="vm:ShelvesViewModel"
+             Title="Raflar">
+
+    <Grid RowDefinitions="Auto, *, Auto, 2*" RowSpacing="10" Padding="16">
+
+        <Label Text="{Binding ErrorMessage}"
+               TextColor="{StaticResource Danger}" />
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding ShelfList}"
+                        SelectedItem="{Binding SelectedShelf}"
+                        SelectionMode="Single"
+                        EmptyView="Kitap ekleyince raflar burada görünecek.">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ShelfSummary">
+                    <Grid ColumnDefinitions="*, Auto" Padding="12,14">
+                        <Label Text="{Binding Name}" />
+                        <Label Grid.Column="1" Text="{Binding CountText}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Label Grid.Row="2" FontAttributes="Bold" Text="{Binding ShelfTitle}" />
+
+        <CollectionView Grid.Row="3" ItemsSource="{Binding BooksOnShelf}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Book">
+                    <VerticalStackLayout Padding="12,8">
+                        <Label Text="{Binding Title}" />
+                        <Label Text="{Binding Author}" FontSize="12" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
